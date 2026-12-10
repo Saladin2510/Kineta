@@ -1,16 +1,25 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { ChevronDown } from 'lucide-react';
 import {
   FEATURES_DATA,
   GENERATED_ASSETS,
   type FeatureItem,
 } from '../data/startupData';
 
-function FunkyFeatureIcon({ type }: { type: FeatureItem['iconType'] }) {
+function FunkyFeatureIcon({
+  type,
+  compact = false,
+}: {
+  type: FeatureItem['iconType'];
+  compact?: boolean;
+}) {
+  const sizeClass = compact ? 'h-10 w-10 shrink-0' : 'h-12 w-12 shrink-0';
+
   switch (type) {
     case 'bolt':
       return (
-        <svg viewBox="0 0 64 64" className="h-14 w-14 shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 64 64" className={sizeClass} aria-hidden="true">
           <circle cx="32" cy="34" r="24" fill="#DDF93B" stroke="#1E1B18" strokeWidth="2.5" />
           <path
             d="M35 12 L19 36 H31 L27 52 L45 28 H33 L35 12 Z"
@@ -23,7 +32,7 @@ function FunkyFeatureIcon({ type }: { type: FeatureItem['iconType'] }) {
       );
     case 'blocks':
       return (
-        <svg viewBox="0 0 64 64" className="h-14 w-14 shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 64 64" className={sizeClass} aria-hidden="true">
           <rect
             x="10"
             y="26"
@@ -56,7 +65,7 @@ function FunkyFeatureIcon({ type }: { type: FeatureItem['iconType'] }) {
       );
     case 'rocket':
       return (
-        <svg viewBox="0 0 64 64" className="h-14 w-14 shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 64 64" className={sizeClass} aria-hidden="true">
           <path
             d="M32 8 C42 14 48 26 48 40 L38 46 H26 L16 40 C16 26 22 14 32 8 Z"
             fill="#4ADE80"
@@ -76,7 +85,7 @@ function FunkyFeatureIcon({ type }: { type: FeatureItem['iconType'] }) {
       );
     case 'chart':
       return (
-        <svg viewBox="0 0 64 64" className="h-14 w-14 shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 64 64" className={sizeClass} aria-hidden="true">
           <rect
             x="10"
             y="34"
@@ -124,22 +133,19 @@ interface TwinkleStar {
 }
 
 const TWINKLE_STARS: TwinkleStar[] = [
-  { id: 's1', left: '4%', top: '10%', size: 22, color: '#DDF93B', duration: '2.8s', delay: '-0.2s', shape: 'four-point' },
-  { id: 's2', left: '12%', top: '38%', size: 14, color: '#FFFDF5', duration: '3.6s', delay: '-1.8s', shape: 'five-point' },
-  { id: 's3', left: '6%', top: '76%', size: 20, color: '#38BDF8', duration: '3.1s', delay: '-0.9s', shape: 'four-point' },
-  { id: 's4', left: '24%', top: '7%', size: 15, color: '#FF2D95', duration: '2.6s', delay: '-1.4s', shape: 'diamond' },
-  { id: 's5', left: '36%', top: '52%', size: 18, color: '#FACC15', duration: '3.9s', delay: '-2.7s', shape: 'four-point' },
-  { id: 's6', left: '47%', top: '12%', size: 24, color: '#FFFDF5', duration: '3.2s', delay: '-0.5s', shape: 'four-point' },
-  { id: 's7', left: '53%', top: '88%', size: 17, color: '#DDF93B', duration: '2.9s', delay: '-1.6s', shape: 'five-point' },
-  { id: 's8', left: '60%', top: '26%', size: 14, color: '#FF2D95', duration: '3.5s', delay: '-2.1s', shape: 'diamond' },
-  { id: 's9', left: '68%', top: '8%', size: 21, color: '#DDF93B', duration: '2.7s', delay: '-1.1s', shape: 'four-point' },
-  { id: 's10', left: '78%', top: '14%', size: 15, color: '#38BDF8', duration: '3.8s', delay: '-0.4s', shape: 'five-point' },
-  { id: 's11', left: '92%', top: '18%', size: 26, color: '#DDF93B', duration: '3.0s', delay: '-1.9s', shape: 'four-point' },
-  { id: 's12', left: '95%', top: '48%', size: 16, color: '#FFFDF5', duration: '2.5s', delay: '-0.7s', shape: 'diamond' },
-  { id: 's13', left: '89%', top: '82%', size: 22, color: '#FF2D95', duration: '3.4s', delay: '-2.3s', shape: 'four-point' },
-  { id: 's14', left: '28%', top: '91%', size: 19, color: '#FACC15', duration: '3.3s', delay: '-1.2s', shape: 'four-point' },
-  { id: 's15', left: '16%', top: '18%', size: 12, color: '#C4B5FD', duration: '2.4s', delay: '-0.6s', shape: 'diamond' },
-  { id: 's16', left: '82%', top: '56%', size: 13, color: '#FACC15', duration: '4.1s', delay: '-2.9s', shape: 'five-point' },
+  { id: 's1', left: '4%', top: '10%', size: 20, color: '#DDF93B', duration: '2.8s', delay: '-0.2s', shape: 'four-point' },
+  { id: 's2', left: '12%', top: '42%', size: 13, color: '#FFFDF5', duration: '3.6s', delay: '-1.8s', shape: 'five-point' },
+  { id: 's3', left: '6%', top: '78%', size: 18, color: '#38BDF8', duration: '3.1s', delay: '-0.9s', shape: 'four-point' },
+  { id: 's4', left: '24%', top: '8%', size: 14, color: '#FF2D95', duration: '2.6s', delay: '-1.4s', shape: 'diamond' },
+  { id: 's5', left: '44%', top: '10%', size: 22, color: '#FFFDF5', duration: '3.2s', delay: '-0.5s', shape: 'four-point' },
+  { id: 's6', left: '54%', top: '86%', size: 16, color: '#DDF93B', duration: '2.9s', delay: '-1.6s', shape: 'five-point' },
+  { id: 's7', left: '62%', top: '22%', size: 13, color: '#FF2D95', duration: '3.5s', delay: '-2.1s', shape: 'diamond' },
+  { id: 's8', left: '72%', top: '9%', size: 20, color: '#DDF93B', duration: '2.7s', delay: '-1.1s', shape: 'four-point' },
+  { id: 's9', left: '92%', top: '16%', size: 24, color: '#DDF93B', duration: '3.0s', delay: '-1.9s', shape: 'four-point' },
+  { id: 's10', left: '95%', top: '52%', size: 15, color: '#FFFDF5', duration: '2.5s', delay: '-0.7s', shape: 'diamond' },
+  { id: 's11', left: '89%', top: '84%', size: 20, color: '#FF2D95', duration: '3.4s', delay: '-2.3s', shape: 'four-point' },
+  { id: 's12', left: '28%', top: '90%', size: 18, color: '#FACC15', duration: '3.3s', delay: '-1.2s', shape: 'four-point' },
+  { id: 's13', left: '82%', top: '56%', size: 13, color: '#FACC15', duration: '4.1s', delay: '-2.9s', shape: 'five-point' },
 ];
 
 function TwinklingStarGlyph({ star }: { star: TwinkleStar }) {
@@ -183,41 +189,44 @@ function TwinklingStarGlyph({ star }: { star: TwinkleStar }) {
 }
 
 export default function FluidWaveFeatures() {
-  const [selectedId, setSelectedId] = useState<string>(FEATURES_DATA[0].id);
+  const [expandedId, setExpandedId] = useState<string | null>(FEATURES_DATA[0].id);
   const [imgError, setImgError] = useState(false);
 
-  const selectedFeature =
-    FEATURES_DATA.find((item) => item.id === selectedId) ?? FEATURES_DATA[0];
+  const activeFeature =
+    FEATURES_DATA.find((item) => item.id === expandedId) ?? FEATURES_DATA[0];
+
+  const handleToggle = (id: string) => {
+    setExpandedId((prev) => (prev === id ? null : id));
+  };
 
   return (
     <section id="keunggulan" className="relative bg-white overflow-hidden">
-      {/* Upper white editorial zone matching Image 2's bold purple headline */}
-      <div className="mx-auto max-w-[1280px] px-4 pt-16 pb-6 sm:px-6 lg:px-8 lg:pt-20">
-        <div className="max-w-xl">
+      {/* Compact upper white editorial header tailored to keep whole section within 100vh on desktop */}
+      <div className="mx-auto max-w-[1280px] px-4 pt-8 pb-2 sm:px-6 lg:px-8 lg:pt-10 lg:pb-1">
+        <div className="flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
           <motion.h2
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display text-[clamp(2.1rem,4.4vw,3.6rem)] font-extrabold leading-[1.06] tracking-tight text-[#3A1078]"
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-xl font-display text-[clamp(1.85rem,3.6vw,2.9rem)] font-extrabold leading-[1.06] tracking-tight text-[#3A1078]"
           >
             Kenapa Kineta Beda Dari Yang Lain?
           </motion.h2>
-          <p className="mt-4 text-base font-medium leading-relaxed text-[#1E1B18]/75">
-            Dirancang khusus untuk startup yang menolak tampilan seragam. Klik
-            tiap keunggulan di bawah untuk melihat dampak terukur pada tim
-            produk Anda.
+          <p className="max-w-md text-sm font-medium leading-relaxed text-[#1E1B18]/75 sm:text-base">
+            Klik tiap poin untuk membuka atau menutup detail keunggulan dan
+            dampak terukurnya.
           </p>
         </div>
       </div>
 
-      {/* Sculpted diagonal top fluid wave flowing smoothly from top-right to bottom-left */}
-      <div className="relative -mb-[2px] h-[128px] w-full overflow-hidden bg-white leading-none sm:h-[172px] lg:h-[215px]">
+      {/* Slimmer diagonal top fluid wave flowing smoothly from top-right to bottom-left */}
+      <div className="relative -mb-[2px] h-[72px] w-full overflow-hidden bg-white leading-none sm:h-[94px] lg:h-[112px]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-[8%] top-[24%] h-[195%] w-[116%] -rotate-[3.6deg] origin-center"
+          className="pointer-events-none absolute -left-[8%] top-[24%] h-[205%] w-[116%] -rotate-[2.4deg] origin-center"
         >
-          {/* Secondary translucent violet crest flowing right-to-left for liquid parallax depth */}
+          {/* Secondary translucent violet crest flowing right-to-left */}
           <svg
             viewBox="0 0 2880 260"
             fill="none"
@@ -249,8 +258,8 @@ export default function FluidWaveFeatures() {
           star={{
             id: 'top-s1',
             left: '84%',
-            top: '28%',
-            size: 20,
+            top: '22%',
+            size: 18,
             color: '#DDF93B',
             duration: '2.7s',
             delay: '-0.3s',
@@ -261,8 +270,8 @@ export default function FluidWaveFeatures() {
           star={{
             id: 'top-s2',
             left: '64%',
-            top: '56%',
-            size: 16,
+            top: '54%',
+            size: 14,
             color: '#FFFDF5',
             duration: '3.4s',
             delay: '-1.5s',
@@ -273,8 +282,8 @@ export default function FluidWaveFeatures() {
           star={{
             id: 'top-s3',
             left: '93%',
-            top: '62%',
-            size: 15,
+            top: '58%',
+            size: 14,
             color: '#FF2D95',
             duration: '2.9s',
             delay: '-2.0s',
@@ -283,22 +292,22 @@ export default function FluidWaveFeatures() {
         />
       </div>
 
-      {/* Main Deep Royal Purple Organic Wave Canvas with diagonal fluid currents & twinkling stars */}
-      <div className="relative overflow-hidden bg-[#3A1078] py-10 text-white sm:py-14 lg:py-16">
+      {/* Main Deep Royal Purple Organic Wave Canvas — compact to fit desktop 100vh */}
+      <div className="relative overflow-hidden bg-[#3A1078] py-6 text-white sm:py-8 lg:py-9">
         {/* Flowing diagonal liquid ribbons sweeping from top-right to bottom-left */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
         >
           <div
-            className="animate-fluid-current absolute -right-[25%] -top-[20%] h-[220px] w-[140%] rounded-full blur-3xl"
+            className="animate-fluid-current absolute -right-[25%] -top-[20%] h-[200px] w-[140%] rounded-full blur-3xl"
             style={{
               background:
                 'linear-gradient(90deg, transparent 0%, rgba(167,139,250,0.28) 35%, rgba(255,45,149,0.2) 68%, transparent 100%)',
             }}
           />
           <div
-            className="animate-fluid-current absolute -left-[20%] bottom-[5%] h-[200px] w-[135%] rounded-full blur-3xl"
+            className="animate-fluid-current absolute -left-[20%] bottom-[5%] h-[180px] w-[135%] rounded-full blur-3xl"
             style={{
               animationDelay: '-6s',
               background:
@@ -313,71 +322,106 @@ export default function FluidWaveFeatures() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            {/* Left/Center: 4 staggered organic funky feature blocks inspired by Image 2 */}
-            <div className="lg:col-span-7">
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-8">
-                {FEATURES_DATA.map((feature, index) => {
-                  const isSelected = feature.id === selectedId;
-                  // Stagger the right column vertically to mirror Image 2's diagonal organic flow
-                  const staggerClass =
-                    index % 2 === 1 ? 'sm:-translate-y-7' : 'sm:translate-y-2';
+          <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
+            {/* Left: 4 Interactive Expandable/Collapsible Feature Dropdown Points */}
+            <div className="lg:col-span-7 space-y-3">
+              {FEATURES_DATA.map((feature) => {
+                const isOpen = feature.id === expandedId;
 
-                  return (
-                    <motion.button
-                      key={feature.id}
+                return (
+                  <motion.div
+                    key={feature.id}
+                    layout
+                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                    className={`overflow-hidden rounded-[20px] transition-colors duration-200 ${
+                      isOpen
+                        ? 'bg-[#4C1D95] ring-2 ring-[#DDF93B] shadow-[0_10px_24px_rgba(16,4,38,0.42)]'
+                        : 'bg-[#2E0B61]/80 hover:bg-[#431687]/90 ring-1 ring-white/14'
+                    }`}
+                  >
+                    <button
                       type="button"
-                      onClick={() => setSelectedId(feature.id)}
-                      whileHover={{ y: -4, scale: 1.015 }}
-                      whileTap={{ scale: 0.985 }}
-                      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                      className={`group text-left rounded-[22px] p-6 transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DDF93B] ${staggerClass} ${
-                        isSelected
-                          ? 'bg-[#4C1D95] ring-2 ring-[#DDF93B] shadow-[0_12px_30px_rgba(16,4,38,0.45)]'
-                          : 'bg-[#2E0B61]/75 hover:bg-[#431687]/90 ring-1 ring-white/12'
-                      }`}
+                      onClick={() => handleToggle(feature.id)}
+                      aria-expanded={isOpen}
+                      className="group flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left cursor-pointer sm:px-5 sm:py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DDF93B]"
                     >
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <span className="font-mono text-xs font-bold tracking-wider text-[#DDF93B]">
-                            {feature.number}.
-                          </span>
-                          <h3 className="mt-1 font-display text-xl font-extrabold leading-snug tracking-[0.01em] text-white">
-                            {feature.title}
-                          </h3>
+                      <div className="flex min-w-0 items-center gap-3.5">
+                        <div className="transition-transform duration-200 group-hover:rotate-6 group-hover:scale-105">
+                          <FunkyFeatureIcon type={feature.iconType} compact />
                         </div>
-                        <div className="transition-transform duration-200 group-hover:rotate-6 group-hover:scale-110">
-                          <FunkyFeatureIcon type={feature.iconType} />
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="font-mono text-xs font-bold text-[#DDF93B]">
+                              {feature.number}.
+                            </span>
+                            <h3 className="truncate font-display text-base font-extrabold text-white sm:text-lg">
+                              {feature.title}
+                            </h3>
+                          </div>
+                          {!isOpen && (
+                            <p className="mt-0.5 truncate text-xs text-white/65">
+                              {feature.metricContext}
+                            </p>
+                          )}
                         </div>
                       </div>
 
-                      <p className="mt-3 text-sm leading-relaxed text-white/82">
-                        {feature.description}
-                      </p>
-
-                      <div className="mt-4 flex items-center gap-2 text-xs font-bold text-[#DDF93B]">
-                        <span className="font-mono tabular-nums text-sm">
+                      <div className="flex items-center gap-3 shrink-0">
+                        <span className="font-mono text-sm font-bold tabular-nums text-[#DDF93B] sm:text-base">
                           {feature.metricValue}
                         </span>
-                        <span aria-hidden="true" className="text-white/40">
-                          /
-                        </span>
-                        <span className="text-white/75 truncate">
-                          {isSelected ? 'Sedang dilihat' : 'Lihat detail'}
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-white transition-colors group-hover:bg-white/20">
+                          <ChevronDown
+                            className={`h-4 w-4 transition-transform duration-200 ${
+                              isOpen ? 'rotate-180 text-[#DDF93B]' : ''
+                            }`}
+                          />
                         </span>
                       </div>
-                    </motion.button>
-                  );
-                })}
-              </div>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="border-t border-white/12 px-4 pt-3 pb-4 sm:px-5 sm:pb-4.5">
+                            <p className="text-sm font-medium leading-relaxed text-white/90">
+                              {feature.description}
+                            </p>
+                            <p className="mt-2 text-xs leading-relaxed text-white/72">
+                              {feature.detailCopy}
+                            </p>
+                            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-bold text-[#DDF93B]">
+                              <span className="font-mono tabular-nums">
+                                {feature.metricValue}
+                              </span>
+                              <span aria-hidden="true" className="text-white/40">
+                                ·
+                              </span>
+                              <span className="text-white/80">
+                                {feature.metricContext}
+                              </span>
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                );
+              })}
             </div>
 
-            {/* Right: 3D Isometric Studio Visual + Interactive Live Detail Card */}
-            <div className="lg:col-span-5 flex flex-col gap-6">
+            {/* Right: Compact 3D Isometric Studio Visual + Integrated Live Metric Strip */}
+            <div className="lg:col-span-5 flex flex-col items-center gap-4">
               <motion.div
                 whileHover={{ rotate: -1, scale: 1.02 }}
                 transition={{ type: 'spring', stiffness: 240, damping: 20 }}
-                className="relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[26px] border-2 border-[#DDF93B]/60 bg-[#3A1078] shadow-[8px_8px_0_rgba(18,5,44,0.65)]"
+                className="relative w-full max-w-[260px] sm:max-w-[300px] lg:max-w-[330px] overflow-hidden rounded-[24px] border-2 border-[#DDF93B]/60 bg-[#3A1078] shadow-[7px_7px_0_rgba(18,5,44,0.65)]"
               >
                 {!imgError ? (
                   <img
@@ -388,38 +432,36 @@ export default function FluidWaveFeatures() {
                     className="block aspect-square w-full object-cover"
                   />
                 ) : (
-                  <div className="flex aspect-square w-full flex-col items-center justify-center bg-[#4C1D95] p-8 text-center">
-                    <span className="font-display text-2xl font-extrabold text-[#DDF93B]">
+                  <div className="flex aspect-square w-full flex-col items-center justify-center bg-[#4C1D95] p-6 text-center">
+                    <span className="font-display text-xl font-extrabold text-[#DDF93B]">
                       Modular 3D Workspace
                     </span>
                   </div>
                 )}
               </motion.div>
 
-              {/* Smoothly animated selected feature proof panel */}
-              <div className="rounded-[22px] border-2 border-[#1E1B18] bg-[#FDF8EC] p-6 text-[#1E1B18] shadow-[5px_5px_0_#1E1B18]">
+              {/* Compact single-strip active highlight synced with open dropdown */}
+              <div className="w-full max-w-[330px] rounded-2xl border-2 border-[#1E1B18] bg-[#FDF8EC] px-4 py-3 text-[#1E1B18] shadow-[4px_4px_0_#1E1B18]">
                 <AnimatePresence mode="wait">
                   <motion.div
-                    key={selectedFeature.id}
-                    initial={{ opacity: 0, y: 10 }}
+                    key={activeFeature.id}
+                    initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.18 }}
+                    className="flex items-center justify-between gap-3"
                   >
-                    <div className="flex items-baseline justify-between gap-4">
-                      <span className="font-display text-lg font-extrabold text-[#3A1078]">
-                        {selectedFeature.number}. {selectedFeature.title}
-                      </span>
-                      <span className="font-mono text-2xl font-bold tabular-nums text-[#EA4C2F] shrink-0">
-                        {selectedFeature.metricValue}
-                      </span>
+                    <div className="min-w-0">
+                      <p className="truncate font-display text-sm font-extrabold text-[#3A1078]">
+                        {activeFeature.number}. {activeFeature.title}
+                      </p>
+                      <p className="truncate text-[11px] font-semibold text-[#1E1B18]/65">
+                        {activeFeature.metricContext}
+                      </p>
                     </div>
-                    <p className="mt-1 text-xs font-bold text-[#1E1B18]/60">
-                      {selectedFeature.metricContext}
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-[#1E1B18]/85">
-                      {selectedFeature.detailCopy}
-                    </p>
+                    <span className="font-mono text-lg font-bold tabular-nums text-[#EA4C2F] shrink-0">
+                      {activeFeature.metricValue}
+                    </span>
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -428,11 +470,11 @@ export default function FluidWaveFeatures() {
         </div>
       </div>
 
-      {/* Organic bottom purple fluid wave flowing smoothly from top-right to bottom-left into cream */}
-      <div className="relative -mt-[2px] h-[124px] w-full overflow-hidden bg-[#FDF8EC] leading-none sm:h-[168px] lg:h-[205px]">
+      {/* Slimmer bottom purple fluid wave flowing smoothly from top-right to bottom-left into cream */}
+      <div className="relative -mt-[2px] h-[72px] w-full overflow-hidden bg-[#FDF8EC] leading-none sm:h-[94px] lg:h-[110px]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-[8%] -top-[108%] h-[188%] w-[116%] -rotate-[3.6deg] origin-center"
+          className="pointer-events-none absolute -left-[8%] -top-[116%] h-[196%] w-[116%] -rotate-[2.4deg] origin-center"
         >
           {/* Secondary translucent violet bottom crest flowing right-to-left */}
           <svg
@@ -466,8 +508,8 @@ export default function FluidWaveFeatures() {
           star={{
             id: 'bot-s1',
             left: '14%',
-            top: '38%',
-            size: 20,
+            top: '32%',
+            size: 18,
             color: '#DDF93B',
             duration: '2.8s',
             delay: '-1.3s',
@@ -478,8 +520,8 @@ export default function FluidWaveFeatures() {
           star={{
             id: 'bot-s2',
             left: '38%',
-            top: '28%',
-            size: 16,
+            top: '24%',
+            size: 14,
             color: '#FFFDF5',
             duration: '3.5s',
             delay: '-0.4s',
@@ -490,8 +532,8 @@ export default function FluidWaveFeatures() {
           star={{
             id: 'bot-s3',
             left: '66%',
-            top: '18%',
-            size: 15,
+            top: '16%',
+            size: 14,
             color: '#38BDF8',
             duration: '3.1s',
             delay: '-2.2s',

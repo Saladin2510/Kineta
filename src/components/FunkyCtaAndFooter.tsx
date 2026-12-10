@@ -41,13 +41,100 @@ export default function FunkyCtaAndFooter({
     <div id="kontak" className="relative bg-white overflow-hidden">
       {/* Upper Funky 3D CTA Zone inspired by Image 3 with animated fluid background ribbons */}
       <section className="relative mx-auto max-w-[1280px] overflow-hidden px-4 pt-12 pb-16 sm:px-6 lg:px-8 lg:pt-16 lg:pb-20">
-        {/* Animated sweeping fluid ribbons & liquid streams behind CTA content */}
+        {/* Mobile & Tablet Portrait Fluid Ribbons (native portrait aspect ratio — zero stretching) */}
         <svg
-          viewBox="0 0 1200 480"
+          viewBox="0 0 420 760"
           fill="none"
-          preserveAspectRatio="none"
+          preserveAspectRatio="xMidYMid slice"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full"
+          className="pointer-events-none absolute inset-0 h-full w-full lg:hidden"
+        >
+          <defs>
+            <linearGradient id="cta-pink-fluid-mob" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FFE6F4" stopOpacity="0.92" />
+              <stop offset="55%" stopColor="#FFD1EC" stopOpacity="0.82" />
+              <stop offset="100%" stopColor="#EDE9FE" stopOpacity="0.88" />
+            </linearGradient>
+            <linearGradient id="cta-stream-vivid-mob" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FF2D95" />
+              <stop offset="50%" stopColor="#A78BFA" />
+              <stop offset="100%" stopColor="#EA4C2F" />
+            </linearGradient>
+            <linearGradient id="cta-lime-ribbon-mob" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#ECFF33" stopOpacity="0.48" />
+              <stop offset="100%" stopColor="#B3D6B1" stopOpacity="0.42" />
+            </linearGradient>
+          </defs>
+
+          {/* Graceful organic pastel-pink fluid S-ribbon tailored for vertical mobile layout */}
+          <motion.path
+            stroke="url(#cta-pink-fluid-mob)"
+            strokeWidth="36"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{
+              d: 'M-30 330 C75 280 155 375 255 345 C345 318 375 235 450 265',
+            }}
+            animate={{
+              d: [
+                'M-30 330 C75 280 155 375 255 345 C345 318 375 235 450 265',
+                'M-30 352 C85 312 165 398 265 362 C352 330 382 260 450 288',
+                'M-30 330 C75 280 155 375 255 345 C345 318 375 235 450 265',
+              ],
+            }}
+            transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+          />
+
+          {/* Flowing energy highlight thread riding smoothly along the mobile pink ribbon */}
+          <motion.path
+            d="M-30 338 C78 292 158 384 258 352 C348 322 378 244 450 272"
+            stroke="url(#cta-stream-vivid-mob)"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeDasharray="72 54 28 66"
+            strokeOpacity="0.45"
+            animate={{ strokeDashoffset: [0, -440] }}
+            transition={{ duration: 9, repeat: Infinity, ease: 'linear' }}
+          />
+
+          {/* Lower gentle lime-mint fluid ribbon framing the CTA button cleanly */}
+          <motion.path
+            stroke="url(#cta-lime-ribbon-mob)"
+            strokeWidth="22"
+            strokeLinecap="round"
+            initial={{
+              d: 'M-30 620 C95 572 195 668 310 618 C375 590 412 612 455 595',
+            }}
+            animate={{
+              d: [
+                'M-30 620 C95 572 195 668 310 618 C375 590 412 612 455 595',
+                'M-30 604 C105 648 205 578 320 632 C382 658 416 600 455 616',
+                'M-30 620 C95 572 195 668 310 618 C375 590 412 612 455 595',
+              ],
+            }}
+            transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
+          />
+
+          {/* Subtle dashed contour line gliding along the lower mobile ribbon */}
+          <motion.path
+            d="M-30 616 C98 576 198 660 312 614 C376 588 414 608 455 594"
+            stroke="#3A1078"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeDasharray="14 18 42 18"
+            strokeOpacity="0.22"
+            animate={{ strokeDashoffset: [0, 368] }}
+            transition={{ duration: 13, repeat: Infinity, ease: 'linear' }}
+          />
+        </svg>
+
+        {/* Desktop Landscape Fluid Ribbons (native landscape aspect ratio — zero stretching) */}
+        <svg
+          viewBox="0 0 1280 500"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
         >
           <defs>
             <linearGradient id="cta-pink-fluid" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -73,13 +160,13 @@ export default function FunkyCtaAndFooter({
             strokeLinecap="round"
             strokeLinejoin="round"
             initial={{
-              d: 'M460 110 C610 72 700 135 660 240 C618 350 710 420 845 365 C975 312 1030 190 1125 235 C1178 260 1205 160 1190 36',
+              d: 'M490 115 C640 75 735 140 695 248 C652 360 745 430 885 374 C1020 320 1078 195 1178 242 C1235 268 1268 165 1255 38',
             }}
             animate={{
               d: [
-                'M460 110 C610 72 700 135 660 240 C618 350 710 420 845 365 C975 312 1030 190 1125 235 C1178 260 1205 160 1190 36',
-                'M450 142 C605 110 682 175 692 268 C704 378 760 402 882 332 C995 268 1045 230 1138 262 C1190 280 1212 140 1185 20',
-                'M460 110 C610 72 700 135 660 240 C618 350 710 420 845 365 C975 312 1030 190 1125 235 C1178 260 1205 160 1190 36',
+                'M490 115 C640 75 735 140 695 248 C652 360 745 430 885 374 C1020 320 1078 195 1178 242 C1235 268 1268 165 1255 38',
+                'M480 148 C635 114 716 180 726 276 C738 388 796 412 924 340 C1042 275 1094 236 1192 268 C1246 286 1272 146 1248 22',
+                'M490 115 C640 75 735 140 695 248 C652 360 745 430 885 374 C1020 320 1078 195 1178 242 C1235 268 1268 165 1255 38',
               ],
             }}
             transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
@@ -87,7 +174,7 @@ export default function FunkyCtaAndFooter({
 
           {/* Flowing energy highlight thread riding smoothly along the ribbon */}
           <motion.path
-            d="M460 118 C610 82 695 148 665 248 C632 356 720 412 854 358 C980 306 1035 198 1130 242 C1180 264 1205 158 1190 36"
+            d="M490 122 C640 86 730 154 700 256 C666 366 756 422 894 366 C1026 314 1084 204 1184 248 C1238 272 1268 162 1255 38"
             stroke="url(#cta-stream-vivid)"
             strokeWidth="5"
             strokeLinecap="round"
@@ -103,13 +190,13 @@ export default function FunkyCtaAndFooter({
             strokeWidth="22"
             strokeLinecap="round"
             initial={{
-              d: 'M-40 390 C140 330 280 435 470 375 C640 322 790 425 990 385 C1095 364 1165 395 1230 365',
+              d: 'M-40 406 C150 344 300 452 500 390 C680 336 840 442 1050 400 C1160 378 1235 410 1310 380',
             }}
             animate={{
               d: [
-                'M-40 390 C140 330 280 435 470 375 C640 322 790 425 990 385 C1095 364 1165 395 1230 365',
-                'M-40 368 C160 420 300 338 495 396 C665 446 815 348 1008 398 C1105 422 1170 362 1230 390',
-                'M-40 390 C140 330 280 435 470 375 C640 322 790 425 990 385 C1095 364 1165 395 1230 365',
+                'M-40 406 C150 344 300 452 500 390 C680 336 840 442 1050 400 C1160 378 1235 410 1310 380',
+                'M-40 384 C170 436 320 352 525 412 C705 462 865 362 1068 414 C1172 438 1242 376 1310 404',
+                'M-40 406 C150 344 300 452 500 390 C680 336 840 442 1050 400 C1160 378 1235 410 1310 380',
               ],
             }}
             transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
@@ -117,7 +204,7 @@ export default function FunkyCtaAndFooter({
 
           {/* Flowing crisp accent contour line weaving behind the lime ribbon */}
           <motion.path
-            d="M-30 386 C150 334 290 426 480 372 C650 324 800 416 995 380 C1100 360 1168 388 1230 364"
+            d="M-30 402 C160 348 310 442 510 386 C690 338 850 432 1056 394 C1166 374 1238 402 1310 378"
             stroke="#3A1078"
             strokeWidth="2.5"
             strokeLinecap="round"
@@ -128,8 +215,8 @@ export default function FunkyCtaAndFooter({
           />
         </svg>
 
-        <div className="relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Left: Electric Lime Splash + Floating 3D Startup Rocket */}
+        <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Electric Lime Splash + Floating 3D Startup Rocket (true transparent multiply blend) */}
           <div className="relative lg:col-span-6 flex items-center justify-center">
             {/* Electric lime organic flower splash silhouette inspired by Image 3 */}
             <motion.svg
@@ -137,7 +224,7 @@ export default function FunkyCtaAndFooter({
               aria-hidden="true"
               animate={{ rotate: [0, 4, 0, -4, 0] }}
               transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-[310px] sm:w-[400px] lg:w-[440px] h-auto select-none"
+              className="w-[290px] sm:w-[380px] lg:w-[440px] h-auto select-none"
             >
               <path
                 d="M172,48 C218,12 284,26 300,78 C355,82 396,136 376,192 C412,242 384,312 324,324 C294,382 216,406 160,374 C102,402 36,356 44,294 C8,246 28,170 84,152 C74,92 124,42 172,48 Z"
@@ -145,12 +232,12 @@ export default function FunkyCtaAndFooter({
               />
             </motion.svg>
 
-            {/* Bespoke 3D Startup Rocket composited cleanly over lime splash */}
+            {/* Bespoke 3D Startup Rocket composited directly over lime splash (mix-blend-multiply on motion wrapper eliminates white square) */}
             <motion.div
               animate={{ y: [-6, 6, -6], rotate: [-1.5, 1.5, -1.5] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
               whileHover={{ scale: 1.06, rotate: 2 }}
-              className="absolute inset-0 flex items-center justify-center p-4"
+              className="absolute inset-0 flex items-center justify-center p-4 mix-blend-multiply"
             >
               {!rocketImgError ? (
                 <img
@@ -158,7 +245,7 @@ export default function FunkyCtaAndFooter({
                   alt="Ilustrasi 3D roket peluncuran startup Kineta dengan petir magenta dan roda gigi emas"
                   referrerPolicy="no-referrer"
                   onError={() => setRocketImgError(true)}
-                  className="h-[260px] w-[260px] sm:h-[340px] sm:w-[340px] lg:h-[380px] lg:w-[380px] object-contain mix-blend-multiply drop-shadow-[0_14px_20px_rgba(30,27,24,0.16)]"
+                  className="h-[245px] w-[245px] sm:h-[325px] sm:w-[325px] lg:h-[375px] lg:w-[375px] object-contain"
                 />
               ) : (
                 <div className="flex h-60 w-60 items-center justify-center rounded-full border-2 border-[#1E1B18] bg-[#FF2D95] text-center font-display text-2xl font-extrabold text-white shadow-[5px_5px_0_#1E1B18]">
