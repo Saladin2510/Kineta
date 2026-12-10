@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --color-cream: #FDF8EC;
+  --color-mint: #B3D6B1;
+  --color-ink: #1E1B18;
+  --color-coral: #EA4C2F;
+  --color-lime: #DDF93B;
+  --color-lime-bright: #ECFF33;
+  --color-purple: #3A1078;
+  --color-magenta: #FF2D95;
+  --color-sand: #F3E4B3;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-cream);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Neo-brutalist extruded 3D headline effect inspired by reference 1 */
+.funky-extrude {
+  color: #FFF9F0;
+  -webkit-text-stroke: 2px #1E1B18;
+  paint-order: stroke fill;
+  text-shadow:
+    0 3px 0 #EA4C2F,
+    3px 5px 0 #1E1B18;
+}
+
+@media (min-width: 768px) {
+  .funky-extrude {
+    -webkit-text-stroke: 2.5px #1E1B18;
+    text-shadow:
+      0 4px 0 #EA4C2F,
+      4px 7px 0 #1E1B18;
+  }
+}
+
+/* Subtle architectural grid inside the sage-mint hero frame */
+.hero-mint-grid {
+  background-color: #B3D6B1;
+  background-image:
+    linear-gradient(to right, rgba(30, 27, 24, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 27, 24, 0.08) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Subtle dot pattern for pricing showcase */
+.funky-dot-bg {
+  background-image: radial-gradient(rgba(30, 27, 24, 0.1) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+/* Hard neo-brutalist buttons & cards */
+.neo-btn {
+  border: 2px solid #1E1B18;
+  box-shadow: 3px 3px 0 #1E1B18;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease;
+}
+
+.neo-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #1E1B18;
+}
+
+.neo-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #1E1B18;
+}
+
+.neo-card {
+  border: 2px solid #1E1B18;
+  box-shadow: 5px 5px 0 #1E1B18;
+}
+
+/* Smooth infinite marquee animation */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 28s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 32s linear infinite;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth fluid wave flow (right-to-left along diagonal track -> top-right to bottom-left) */
+@keyframes wave-flow-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Soft diagonal shimmer current inside the purple ocean */
+@keyframes fluid-current-diag {
+  0% {
+    transform: translate3d(12%, -10%, 0) rotate(-14deg);
+    opacity: 0.14;
+  }
+  50% {
+    transform: translate3d(-4%, 4%, 0) rotate(-14deg);
+    opacity: 0.26;
+  }
+  100% {
+    transform: translate3d(-20%, 16%, 0) rotate(-14deg);
+    opacity: 0.14;
+  }
+}
+
+/* Alternating dim-and-bright funky star twinkle */
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 0.16;
+    transform: scale(0.72) rotate(-6deg);
+    filter: drop-shadow(0 0 0px rgba(255, 255, 255, 0));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16) rotate(8deg);
+    filter: drop-shadow(0 0 8px currentColor);
+  }
+}
+
+.animate-wave-flow-fast {
+  animation: wave-flow-rtl 10s linear infinite;
+  will-change: transform;
+}
+
+.animate-wave-flow-slow {
+  animation: wave-flow-rtl 16s linear infinite;
+  will-change: transform;
+}
+
+.animate-fluid-current {
+  animation: fluid-current-diag 12s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.animate-star-twinkle {
+  animation-name: star-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-wave-flow-fast,
+  .animate-wave-flow-slow,
+  .animate-fluid-current,
+  .animate-star-twinkle {
+    animation: none;
+  }
+}
+

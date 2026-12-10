@@ -1,0 +1,6 @@
+{
+  "name": "Kineta — Funky Startup Studio & Launch Platform",
+  "description": "Platform kolaborasi produk dan studio peluncuran startup bergaya funky dengan desain penuh warna, ilustrasi 3D unik, paket berlangganan fleksibel, dan animasi fluid interaktif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
