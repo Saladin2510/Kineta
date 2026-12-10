@@ -55,7 +55,7 @@ export interface GlobalHub {
 
 export const GENERATED_ASSETS = {
   hero3d: '/src/assets/images/hero_startup_3d_1796881956060.jpg',
-  ctaRocket3d: '/src/assets/images/cta_rocket_3d_1796882002757.jpg',
+  ctaRocket3d: '/src/assets/images/cta_rocket_3d_1796882002757.png',
   featureStudio3d: '/src/assets/images/feature_studio_3d_1796881954324.jpg',
   avatarNadia: '/src/assets/images/founder_avatar_nadia_1796881955398.jpg',
   avatarBima: '/src/assets/images/founder_avatar_bima_1796881954815.jpg',

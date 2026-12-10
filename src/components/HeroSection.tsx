@@ -57,20 +57,20 @@ export default function HeroSection({
   return (
     <section
       id="beranda"
-      className="bg-[#FDF8EC] px-4 pt-5 pb-12 sm:px-6 lg:px-8 lg:pt-6 lg:pb-16"
+      className="bg-[#FDF8EC] px-4 pt-4 pb-10 sm:px-6 lg:flex lg:h-[calc(100dvh-67px)] lg:min-h-[620px] lg:flex-col lg:px-8 lg:py-4"
     >
       <div
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="hero-mint-grid relative mx-auto max-w-[1280px] overflow-hidden rounded-[28px] border-2 border-[#1E1B18] shadow-[6px_6px_0_#1E1B18]"
+        className="hero-mint-grid relative mx-auto w-full max-w-[1280px] overflow-hidden rounded-[28px] border-2 border-[#1E1B18] shadow-[6px_6px_0_#1E1B18] lg:flex lg:h-full lg:flex-col lg:justify-between"
       >
         {/* Top editorial copy & focal controls */}
-        <div className="relative z-20 mx-auto flex max-w-4xl flex-col items-center px-5 pt-10 text-center sm:px-8 sm:pt-14 lg:pt-16">
+        <div className="relative z-20 mx-auto flex max-w-4xl flex-col items-center px-5 pt-9 text-center sm:px-8 sm:pt-12 lg:shrink-0 lg:pt-7 xl:pt-9">
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="funky-extrude font-display text-[clamp(2.35rem,5.4vw,4.6rem)] font-extrabold leading-[1.03] tracking-tight"
+            className="funky-extrude font-display text-[clamp(2.25rem,4.7vw,4.25rem)] font-extrabold leading-[1.03] tracking-tight"
           >
             KINETA STARTUP STUDIO
           </motion.h1>
@@ -80,7 +80,7 @@ export default function HeroSection({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-bold tracking-[0.08em] text-[#1E1B18] sm:text-sm"
+            className="mt-3.5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs font-bold tracking-[0.08em] text-[#1E1B18] sm:text-sm"
           >
             <span>Jakarta &amp; Global</span>
             <span aria-hidden="true" className="text-[#1E1B18]/45">·</span>
@@ -93,7 +93,7 @@ export default function HeroSection({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 max-w-xl text-sm font-medium leading-relaxed text-[#1E1B18]/80 sm:text-base"
+            className="mt-3 max-w-xl text-sm font-medium leading-relaxed text-[#1E1B18]/80 sm:text-base"
           >
             Bangun halaman peluncuran, sistem desain modular, dan pengalaman
             produk digital yang penuh warna, penuh karakter, dan siap tumbuh
@@ -105,12 +105,12 @@ export default function HeroSection({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-7 flex flex-wrap items-center justify-center gap-4"
+            className="mt-5 flex flex-wrap items-center justify-center gap-4 lg:mt-5"
           >
             <button
               type="button"
               onClick={onOpenStartModal}
-              className="neo-btn rounded-lg bg-[#EA4C2F] px-6 py-3 text-sm font-bold text-[#FFFDF7] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E1B18]"
+              className="neo-btn rounded-lg bg-[#EA4C2F] px-6 py-2.5 text-sm font-bold text-[#FFFDF7] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E1B18]"
             >
               Coba Gratis 14 Hari
             </button>
@@ -118,7 +118,7 @@ export default function HeroSection({
             <button
               type="button"
               onClick={onOpenDemoModal}
-              className="group inline-flex items-center gap-3 rounded-lg px-2 py-2 text-sm font-bold text-[#1E1B18] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E1B18]"
+              className="group inline-flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm font-bold text-[#1E1B18] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E1B18]"
             >
               <span className="neo-btn inline-flex h-10 w-10 items-center justify-center rounded-md bg-[#EA4C2F] text-[#FFFDF7] group-hover:bg-[#FF5B3D]">
                 <Play className="h-4 w-4 fill-current ml-0.5" />
@@ -130,14 +130,14 @@ export default function HeroSection({
           </motion.div>
         </div>
 
-        {/* Lower stage: Crossed diagonal funky marquee ribbons + 3D startup illustration */}
-        <div className="relative mt-6 min-h-[340px] sm:min-h-[430px] lg:min-h-[490px] flex items-end justify-center pt-10">
+        {/* Lower stage: Crossed diagonal funky marquee ribbons + 3D startup illustration scaling to fill 100vh */}
+        <div className="relative mt-5 flex min-h-[290px] items-end justify-center pt-8 sm:min-h-[380px] lg:mt-3 lg:min-h-0 lg:flex-1 lg:pt-4">
           {/* Ribbon 1: Tilted cream marquee strip */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-[-8%] top-[24%] z-10 -rotate-[2.4deg] border-y-2 border-[#1E1B18] bg-[#FFFDF5] py-2.5 overflow-hidden"
+            className="pointer-events-none absolute inset-x-[-8%] top-[22%] z-10 -rotate-[2.4deg] border-y-2 border-[#1E1B18] bg-[#FFFDF5] py-2 overflow-hidden"
           >
-            <div className="animate-marquee-right flex w-max items-center gap-6 font-display text-lg font-extrabold tracking-tight text-[#1E1B18] sm:text-2xl">
+            <div className="animate-marquee-right flex w-max items-center gap-6 font-display text-lg font-extrabold tracking-tight text-[#1E1B18] sm:text-xl lg:text-2xl">
               {[...MARQUEE_TOP, ...MARQUEE_TOP, ...MARQUEE_TOP, ...MARQUEE_TOP].map(
                 (item, idx) => (
                   <span key={`top-${idx}`} className="inline-flex items-center gap-6">
@@ -152,9 +152,9 @@ export default function HeroSection({
           {/* Ribbon 2: Tilted electric lime marquee strip */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-[-8%] top-[33%] z-10 rotate-[2.2deg] border-y-2 border-[#1E1B18] bg-[#DDF93B] py-2.5 shadow-[0_3px_0_rgba(30,27,24,0.2)] overflow-hidden"
+            className="pointer-events-none absolute inset-x-[-8%] top-[33%] z-10 rotate-[2.2deg] border-y-2 border-[#1E1B18] bg-[#DDF93B] py-2 shadow-[0_3px_0_rgba(30,27,24,0.2)] overflow-hidden"
           >
-            <div className="animate-marquee-left flex w-max items-center gap-6 font-display text-lg font-extrabold tracking-tight text-[#1E1B18] sm:text-2xl">
+            <div className="animate-marquee-left flex w-max items-center gap-6 font-display text-lg font-extrabold tracking-tight text-[#1E1B18] sm:text-xl lg:text-2xl">
               {[
                 ...MARQUEE_BOTTOM,
                 ...MARQUEE_BOTTOM,
@@ -189,7 +189,7 @@ export default function HeroSection({
             style={{ x: floatLeftY, y: floatLeftX }}
             viewBox="0 0 48 48"
             aria-hidden="true"
-            className="pointer-events-none hidden sm:block absolute left-[12%] top-[54%] z-30 h-8 w-8"
+            className="pointer-events-none hidden sm:block absolute left-[12%] top-[52%] z-30 h-8 w-8"
           >
             <path
               d="M24 4 L27 21 L44 24 L27 27 L24 44 L21 27 L4 24 L21 21 Z"
@@ -218,19 +218,19 @@ export default function HeroSection({
           {/* 3D Startup Creators Centerpiece with subtle 3D hover parallax */}
           <motion.div
             style={{ rotateX, rotateY, transformPerspective: 1000 }}
-            initial={{ opacity: 0, y: 28, scale: 0.96 }}
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.55, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-20 mx-auto w-full max-w-[820px] px-4 pb-0"
+            className="relative z-20 mx-auto flex w-full max-w-[760px] items-end justify-center px-4 pb-0 lg:h-full lg:max-w-[880px]"
           >
             {!imgError ? (
-              <div className="relative overflow-hidden rounded-t-[24px] border-x-2 border-t-2 border-[#1E1B18] bg-[#B3D6B1] shadow-[0_-6px_30px_rgba(30,27,24,0.12)]">
+              <div className="relative w-full overflow-hidden rounded-t-[24px] border-x-2 border-t-2 border-[#1E1B18] bg-[#B3D6B1] shadow-[0_-6px_30px_rgba(30,27,24,0.12)] lg:h-full lg:max-h-[480px] lg:w-auto lg:max-w-full lg:aspect-[16/9]">
                 <img
                   src={GENERATED_ASSETS.hero3d}
                   alt="Ilustrasi 3D tiga kreator startup Kineta membangun produk digital penuh warna"
                   referrerPolicy="no-referrer"
                   onError={() => setImgError(true)}
-                  className="block w-full aspect-[16/9] object-cover object-center"
+                  className="block h-full w-full aspect-[16/9] object-cover object-center"
                 />
               </div>
             ) : (

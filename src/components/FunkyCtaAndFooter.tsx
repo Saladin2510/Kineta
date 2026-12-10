@@ -232,12 +232,12 @@ export default function FunkyCtaAndFooter({
               />
             </motion.svg>
 
-            {/* Bespoke 3D Startup Rocket composited directly over lime splash (mix-blend-multiply on motion wrapper eliminates white square) */}
+            {/* Bespoke 3D Startup Rocket with true transparent PNG alpha cutout (never clips background ribbons) */}
             <motion.div
               animate={{ y: [-6, 6, -6], rotate: [-1.5, 1.5, -1.5] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
               whileHover={{ scale: 1.06, rotate: 2 }}
-              className="absolute inset-0 flex items-center justify-center p-4 mix-blend-multiply"
+              className="absolute inset-0 flex items-center justify-center p-4"
             >
               {!rocketImgError ? (
                 <img
@@ -245,7 +245,7 @@ export default function FunkyCtaAndFooter({
                   alt="Ilustrasi 3D roket peluncuran startup Kineta dengan petir magenta dan roda gigi emas"
                   referrerPolicy="no-referrer"
                   onError={() => setRocketImgError(true)}
-                  className="h-[245px] w-[245px] sm:h-[325px] sm:w-[325px] lg:h-[375px] lg:w-[375px] object-contain"
+                  className="h-[240px] w-[240px] sm:h-[315px] sm:w-[315px] lg:h-[365px] lg:w-[365px] object-contain drop-shadow-[0_14px_22px_rgba(30,27,24,0.22)] select-none"
                 />
               ) : (
                 <div className="flex h-60 w-60 items-center justify-center rounded-full border-2 border-[#1E1B18] bg-[#FF2D95] text-center font-display text-2xl font-extrabold text-white shadow-[5px_5px_0_#1E1B18]">
